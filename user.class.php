@@ -51,8 +51,8 @@ public static function getall(){
     <td><img src='uploads/{$row->image}' width='50' height='50'></td>
     <td>{$role_name}</td>
     <td>
-        <a href='manage.php?EditId={$row->id}'>Edit</a> |
-        <a href='manage.php?id={$row->id}' onclick=\"return confirm('Are you sure you want to delete this user?');\">Delete</a>
+        <a href='manage.php?EditId=<?php echo $row->id; ?>'>Edit</a> |
+        <a href='manage.php?id=<?php echo $row->id; ?>'>Delete</a>
     </td>
 </tr>";
     }

@@ -1,4 +1,5 @@
 <?php
+session_start();
 include_once("user.class.php");
 
 if (isset($_POST["btn_Submit"])) {
@@ -64,12 +65,17 @@ if (isset($_FILES['image'])) {
         mkdir($folder, 0777, true);
     }
 
-    $ext = pathinfo($file['name'], PATHINFO_EXTENSION); // extension ber korlam
-    $imgName = "profile_" . time(); // custom name logic
+    $ext = pathinfo($file['name'], PATHINFO_EXTENSION); 
+    $imgName = "profile_" . time();
     $image = $imgName . "." . $ext;
 
     move_uploaded_file($fileTmp, $folder . $image);
+}else {
+   
+    $image = $_POST['old_image'];
 }
+
+
     $role_id = $_POST['role_id'];
 
     $user = new User($name, $email, $password, $image, $role_id, $id);
@@ -125,6 +131,7 @@ if (isset($_GET['EditId'])) {
 </head>
 
 <body>
+    <h1>Welcome <?php echo $_SESSION ["role"] ?? "user"; ?> </h1>
     <div>
         <h1>Users Table </h1>
 
