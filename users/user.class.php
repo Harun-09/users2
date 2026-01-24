@@ -94,15 +94,6 @@ public function update(){
     }
 }
 
-    public function __toString()
-    {
-        return "User: {$this->name}, Email: {$this->email}, Role ID: {$this->role_id}";
-    }
-
-
-
-
-
 }
 
 
